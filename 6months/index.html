@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>妄想天使半周年 · 回望画廊</title>
     <meta name="description" content="妄想天使半周年，妄想天使后援会举行的线下活动回望画廊，包含线下打卡视频与照片。" />
@@ -994,6 +995,7 @@
             const bgm = new Audio('https://aodfans.com/audio/bgm.mp3');
             bgm.loop = true;
             bgm.volume = 0.6;
+            bgm.referrerPolicy = 'origin';
 
             // ---------- 工具函数 ----------
             function formatCount(n) {
@@ -1009,14 +1011,23 @@
 
             // ---------- 数据获取 ----------
             async function fetchCategory(categoryKey) {
-                const param = CATEGORIES.find(c => c.key === categoryKey)?.param || 'all';
-                const url = `${API_BASE}?chengyuan=${param}`;
-                const resp = await fetch(url);
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const json = await resp.json();
-                if (json.code !== 0) throw new Error(json.message || '接口返回错误');
-                return json;
-            }
+            const param = CATEGORIES.find(c => c.key === categoryKey)?.param || 'all';
+            const url = `${API_BASE}?chengyuan=${param}`;
+            const resp = await fetch(url, {
+            method: 'GET',
+            mode: 'cors',
+            credentials: 'omit',
+            cache: 'default',
+            headers: {
+            'Accept': 'application/json',
+           },
+           referrerPolicy: 'origin',
+           });
+           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+           const json = await resp.json();
+           if (json.code !== 0) throw new Error(json.message || '接口返回错误');
+           return json;
+          }
 
             function parseCards(json, categoryKey) {
                 let data = json.data || [];
@@ -1209,6 +1220,7 @@
                     img.alt = `${card.city} · ${card.chengyuanLabel}`;
                     img.loading = 'lazy';
                     img.decoding = 'async';
+                    img.referrerPolicy = 'origin';
                     img.style.background = '#f0efe9';
                     img.style.aspectRatio = 'auto';
                     mediaDiv.appendChild(img);
@@ -1218,6 +1230,7 @@
                     video.muted = true;
                     video.playsInline = true;
                     video.preload = 'metadata';
+                    video.referrerPolicy = 'origin'
                     video.style.background = '#f0efe9';
                     video.style.aspectRatio = 'auto';
                     const isMobile = window.innerWidth <= 820;
@@ -1332,6 +1345,7 @@
                     img.className = 'modal-media';
                     img.src = card.url;
                     img.alt = `${card.city} · ${card.chengyuanLabel}`;
+                    img.referrerPolicy = 'origin';
                     modalMediaWrap.appendChild(img);
                 } else {
                     const video = document.createElement('video');
@@ -1340,6 +1354,7 @@
                     video.controls = true;
                     video.autoplay = true;
                     video.playsInline = true;
+                    video.referrerPolicy = 'origin';
                     video.style.background = '#1a1a1a';
                     modalMediaWrap.appendChild(video);
                 }
