@@ -1,0 +1,1 @@
+const parseConfig=(n,e={})=>{const t=document.getElementById(n);if(!t)return e;try{return JSON.parse(t.content?.textContent||t.textContent||"{}")}catch(t){console.error(`Invalid Solitude configuration in #${n}:`,t);return e}};export const getConfig=()=>parseConfig("site-config");export const getPageConfig=()=>parseConfig("config-diff");
